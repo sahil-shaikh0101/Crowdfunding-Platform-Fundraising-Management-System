@@ -1,0 +1,67 @@
+{% extends "campaigns/base.html" %}
+{% block content %}
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .login-heading {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-button {
+        padding: 10px;
+        background-color: #28a745;
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    a:hover {
+        background-color: transparent;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="login-heading">Login</h2>
+        <form method="post" style="display: flex; flex-direction: column; gap: 15px;">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="login-button">Login</button>
+        </form>
+        <p style="margin-top: 20px; text-align: center; font-size: 14px;">
+            New here?
+            <a href="{% url 'signup' %}">
+                Create an account
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

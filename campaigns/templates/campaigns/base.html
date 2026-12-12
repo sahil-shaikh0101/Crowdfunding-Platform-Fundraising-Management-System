@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Crowdfunding{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'campaigns/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'campaign_list' %}" class="site-name">FundHub</a>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">Categories</button>
+            <div class="dropdown-content">
+                <a href="{% url 'category_campaigns' 'health' %}">Health</a>
+                <a href="{% url 'category_campaigns' 'education' %}">Education</a>
+                <a href="{% url 'category_campaigns' 'environment' %}">Environment</a>
+                <a href="{% url 'category_campaigns' 'animals' %}">Animals</a>
+                <a href="{% url 'category_campaigns' 'technology' %}">Technology</a>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <form method="get" action="{% url 'search_campaigns' %}" class="search-form" style="display: flex; gap: 10px;">
+                <input 
+                    type="text" 
+                    name="q" 
+                    placeholder="Search campaigns..." 
+                    style="padding: 10px 15px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; width: 280px;"
+                >
+                <button 
+                    type="submit" 
+                    style="padding: 10px 18px; font-size: 16px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;"
+                >
+                    Search
+                </button>
+            </form>
+        </div>
+
+        <div class="nav-right">
+            <a href="{% url 'campaign_list' %}">Home</a>
+            <a href="{% url 'create_campaign' %}">Create</a>
+
+            <div class="dropdown">
+                <button class="dropbtn">Payment</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'payment_history' %}">Payment History</a>
+                    <a href="{% url 'payment_details' %}">Payment Details</a>                    
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+            <span style="margin-right: 10px;">Hi, {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+           {% else %}
+            <a href="{% url 'login' %}" class="nav-link">Login</a>
+            <!-- Remove this line below -->
+            <!-- <a href="{% url 'signup' %}" class="nav-link">Create Account</a> -->
+           {% endif %}
+        
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 FundHub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
+
+
+
+
+

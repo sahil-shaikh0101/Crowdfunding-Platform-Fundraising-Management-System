@@ -1,0 +1,47 @@
+{% extends 'campaigns/base.html' %}
+
+{% block title %}All Campaigns{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align: center; font-size: 2.5rem; font-weight: bold; color: #2c3e50; margin-top: 40px; margin-bottom: 30px;">
+    All Campaigns
+</h1>
+
+<div style="width: 80px; height: 4px; background-color: #3498db; margin: 10px auto; border-radius: 3px;"></div>
+
+<div class="campaign-grid">
+    {% for campaign in campaigns %}
+        <div class="campaign-card">
+            <img src="{{ campaign.image_url }}" alt="{{ campaign.title }}">
+
+            <div class="campaign-content">
+                <h3>{{ campaign.title }}</h3>
+
+                <p class="description">{{ campaign.description|truncatechars:100 }}</p>
+
+                <p class="meta">📍 {{ campaign.location }} | 📂 {{ campaign.category }}</p>
+
+                <div class="card-actions">
+                    <a href="{% url 'campaign_detail' campaign.id %}" class="btn">View Details</a>
+
+                    <a href="{% url 'make_payment' campaign.id %}" class="btn donate">Support Now</a>
+
+                    {% if campaign.creator == request.user %}
+                        <form method="POST" action="{% url 'delete_campaign' campaign.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this campaign?')">
+                                Delete Campaign
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No campaigns available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

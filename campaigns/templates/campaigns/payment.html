@@ -1,0 +1,31 @@
+{% extends 'campaigns/base.html' %}
+{% load static %}
+
+{% block title %}Support Campaign{% endblock %}
+
+{% block content %}
+<div class="payment-container">
+    <h2>Support "{{ campaign.title }}"</h2>
+    <p class="campaign-description">{{ campaign.description|truncatechars:120 }}</p>
+
+    <form method="post" class="payment-form">
+        {% csrf_token %}
+
+        <label for="amount">Enter Amount (₹):</label>
+        <input type="number" name="amount" id="amount" placeholder="Eg: 500" required>
+
+        <label for="method">Select Payment Method:</label>
+        <select name="method" id="method" required>
+            <option value="">-- Choose --</option>
+            <option value="razorpay">Razorpay</option>
+            <option value="upi">UPI</option>
+        </select>
+
+        <!-- 👇 This button will submit the form -->
+        <button type="submit" class="btn donate">Donate Now</button>
+    </form>
+</div>
+{% endblock %}
+
+
+

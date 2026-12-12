@@ -1,0 +1,22 @@
+{% extends "campaigns/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="login-heading">Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="login-button">Login</button>
+        </form>
+        <p style="margin-top: 15px; text-align: center;">
+            Don't have an account?<a href="{% url 'signup' %}">Create one</a>
+
+    </div>
+</div>
+{% endblock %}
+
+
+
